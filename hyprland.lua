@@ -27,9 +27,3 @@ require("config.hyprglass")
 --         blur = { enabled = true, size = 8, passes = 3, vibrancy = 0.17 },  -- keeps glass edges fresh while dragging
 --     },
 -- })
-
-hl.layer_rule({
-    name = "noctalia",
-    match = { namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$" },
-    no_anim = true,
-})

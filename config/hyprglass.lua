@@ -1,7 +1,9 @@
 
 local noctalia = require("noctalia")
 
-hl.plugin.load("/var/cache/hyprpm/batman/HyprGlass/hyprglass.so")
+-- User-writable plugin build (hyprpm cannot write to /var/cache/hyprpm without sudo).
+-- Rebuild with: hyprpm update, then copy the built .so here.
+hl.plugin.load("/home/batman/.local/share/hyprpm/HyprGlass/hyprglass.so")
 
 if not hl.plugin.hyprglass then
     print("[hyprland] hyprglass: plugin failed to load, glass disabled")
@@ -37,14 +39,14 @@ hg.config({
 hg.preset("apple", {
     inherits             = "glass",
 
-    edge_height          = 32,    -- rim bend steepness (20-40)
-    edge_thickness_px    = 20,    -- rim width in px (16-24)
-    fresnel_reflection   = 0.5,
-    chromatic_aberration = 0.3,
+    -- edge_height          = 64,    -- rim bend steepness (20-40)
+    edge_thickness_px    = 8,    -- rim width in px (16-24)
+    fresnel_reflection   = 0.9,
+    chromatic_aberration = 0.0,
 
-    blur_strength        = 0.4,   -- low, heavy blur hides the lens
+    blur_strength        = 0.2,   -- low, heavy blur hides the lens
     blur_iterations      = 2,
-    lens_distortion      = 0.1,
+    lens_distortion      = 0.2,
     noise_strength       = 0.0,
 
     fresnel_strength     = 0.5,
@@ -56,14 +58,55 @@ hg.preset("apple", {
     bevel_shadow         = 0.35,
     bevel_tint           = 0.35,
 
-    dark  = { brightness = 0.95, saturation = 1.2, vibrancy = 0.5,
-              tint_color = 0xffffff10, adaptive_dim = 0.5 },
+    dark  = { brightness = 0.99, saturation = 1.5, vibrancy = 0.5,
+              tint_color = 0xffffff05, adaptive_dim = 0.4 },
     light = { brightness = 1.05, saturation = 1.05,
               tint_color = 0xffffff18, adaptive_boost = 0.2 },
 })
 
+-- Cards/panels: Apple Liquid Glass.
+-- edge_height = 0 keeps the wide refraction band alive: with a lens edge the
+-- plugin ignores refraction_flow/refraction_spread and the glass reads flat.
+-- The rim itself comes from the lit bevel (white, dark on the far side), the
+-- fresnel edge glow and the specular highlight, all of which show on any
+-- background instead of only refracting what is behind the panel.
 hg.preset("panels", {
     inherits             = "apple",
+    edge_thickness_px    = 20,
+    edge_height          = 0,
+    refraction_strength  = 2.0,
+    refraction_flow      = 1.0,
+    refraction_spread    = 1.0,
+    lens_distortion      = 0.2,
+    chromatic_aberration = 0.06,
+    blur_strength        = 0.2,
+    blur_iterations      = 3,
+
+    fresnel_strength     = 1.0,
+    fresnel_tint         = 0.0,
+    fresnel_color        = 0xffffff00,
+    specular_strength    = 1.0,
+    specular_angle       = 315,
+
+    bevel_strength       = 1.0,
+    bevel_size           = 2.0,
+    bevel_tint           = 0.1,
+    bevel_shadow         = 0.55,
+    bevel_angle          = 315,
+    bevel_color          = 0xffffff00,
+
+    dark  = { adaptive_dim = 0.0, brightness = 1.30, saturation = 1.35, tint_color = 0xffffff12 },
+    light = { adaptive_boost = 0.0 },
+})
+
+-- 32 px bar: same rim, narrower band so the whole bar is not distorted
+hg.preset("bar", {
+    inherits             = "panels",
+    edge_thickness_px    = 14,
+    refraction_strength  = 1.5,
+    lens_distortion      = 0.1,
+    bevel_size           = 1.5,
+    fresnel_strength     = 0.85,
 })
 
 hg.preset("pane", {
@@ -72,16 +115,17 @@ hg.preset("pane", {
 
 hg.preset("widgets", {
     inherits             = "panels",
-    bevel_size           = 1.0,
-    blur_strength        = 0.1,
-    edge_thickness_px    = 10, 
-    edge_height          = 8,
+    bevel_size           = 2.0,
+    blur_strength        = 0.2,
+    blur_iterations      = 2,
+    edge_thickness_px    = 12,
+    edge_height          = 0,
 })
-hg.layer("noctalia-bar-default",     { preset = "panels" })
+hg.layer("noctalia-bar-default",     { preset = "bar", mask_mode = "contour" })
 hg.layer("noctalia-dock",            { preset = "panels", mask_mode = "contour" })
-hg.layer("noctalia-panel",           { preset = "panels" })
-hg.layer("noctalia-launcher",           { preset = "panels" })
-hg.layer("noctalia-attached-panel",  { preset = "panels" })
+hg.layer("noctalia-panel",           { preset = "panels", mask_mode = "contour", mask_feather = 0.0 })
+hg.layer("noctalia-launcher",           { preset = "panels", mask_mode = "contour", mask_feather = 0.0 })
+hg.layer("noctalia-attached-panel",  { preset = "panels", mask_mode = "contour", mask_feather = 0.0 })
 
 hg.layer("noctalia-notification",    { preset = "pane", mask_feather = 0.2 })
 hg.layer("noctalia-osd",             { preset = "widgets", })
