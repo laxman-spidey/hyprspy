@@ -17,6 +17,7 @@ hl.config({
     },
     render = {
         direct_scanout = false,
+        cm_auto_hdr = 1, -- fullscreen apps stay normal SDR; opt in via the bar HDR buttons
         -- Use the option below if you find games constantly black screening for a couple seconds whenever direct scanout enables/disables
         -- non_shader_cm = 0,
     },

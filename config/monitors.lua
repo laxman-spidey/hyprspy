@@ -12,4 +12,9 @@ hl.monitor({
     mode      = "preferred",
     position  = "auto",
     scale     = "auto",
+    bitdepth  = 10, -- 10-bit for smoother gradients
+
+    -- No cm = "hdr": the desktop stays normal SDR (correct brightness/colors).
+    -- render:cm_auto_hdr is disabled (see config/misc.lua), so fullscreen
+    -- games/apps also stay SDR; use the bar's HDR buttons to opt in explicitly.
 })

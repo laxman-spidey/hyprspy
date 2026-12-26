@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Toggle a monitor's HDR color management preset (hdr <-> srgb).
+#
+# Usage: hdr-toggle <monitor>    e.g. hdr-toggle DP-1
+#
+# Hyprland's hl.monitor() resets any field omitted from the rule, so we
+# re-apply the monitor's mode/position/scale and its current bitdepth
+# (derived from the pixel format) and only flip `cm`.
+#
+# Note: this is a runtime change; `hyprctl reload` re-applies the config
+# rules (which leave cm unset, i.e. normal SDR everywhere).
+
+set -euo pipefail
+
+monitor="${1:?usage: hdr-toggle <monitor>}"
+
+info=$(hyprctl monitors -j |
+    jq -r --arg m "$monitor" \
+        '.[] | select(.name == $m) | "\(.colorManagementPreset // "srgb") \(.currentFormat // "")"')
+[ -n "$info" ] || {
+    echo "hdr-toggle: monitor '$monitor' not found" >&2
+    exit 1
+}
+
+read -r current format <<<"$info"
+
+# Keep the current pixel format: 2101010 = 10-bit, anything else = 8-bit.
+case "$format" in
+    *2101010*) bitdepth=10 ;;
+    *) bitdepth=8 ;;
+esac
+
+if [ "$current" = "hdr" ]; then
+    target="srgb"
+else
+    target="hdr"
+fi
+
+hyprctl eval "hl.monitor({ output = \"$monitor\", mode = \"preferred\", position = \"auto\", scale = \"auto\", bitdepth = $bitdepth, cm = \"$target\" })" >/dev/null
+
+notify-send "HDR" "$monitor: $target"
