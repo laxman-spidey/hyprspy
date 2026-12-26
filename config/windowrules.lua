@@ -56,7 +56,7 @@ hl.window_rule({ match = { class = "^(.*swash)$", title = "^(Swash)$" }, min_siz
 hl.window_rule({ match = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$" }, float = true, size = { "monitor_w*0.70", "monitor_h*0.70" } })
 hl.window_rule({
     match = {
-        class = "^(org\\.kde\\.dolphin)$",
+        class = "^(org\\.gnome\\.Nautilus|org\\.kde\\.dolphin)$",
         title = "negative:^(Moving.*|Create New.*|Extract.*|Compress.*|Copying.*|Progress.*|Configure.*|Properties.*|Choose\\sApplication.*)$",
     },
     float = true,
@@ -116,9 +116,8 @@ hl.window_rule({
 })
 
 -- Noctalia layer rule.
--- Glass/blur is handled by HyprGlass (see config/hyprglass.lua), which replaces
--- Hyprland's native layer blur on these namespaces, so we only keep the
--- cosmetic no_anim here to preserve Noctalia's own panel animations.
+-- Glass comes from hyprliquid (see config/hyprliquid.lua); this only keeps the
+-- cosmetic no_anim so Noctalia's own panel animations still work.
 hl.layer_rule({
   name = "noctalia",
   match = {

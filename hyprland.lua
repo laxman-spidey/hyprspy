@@ -14,7 +14,10 @@ require("config.windowrules")
 require("config.workspaces")
 require("noctalia").apply_theme()
 
--- HyprGlass liquid glass for Noctalia (loads the plugin + config)
+-- Glass materials for Noctalia. Only one of these at a time:
+--   config.hyprglass  -> HyprGlass (Apple-style liquid glass)
+--   config.hyprliquid -> hyprliquid (liquid glass / acrylic / mica / aero)
+-- require("config.hyprliquid")
 require("config.hyprglass")
 
 

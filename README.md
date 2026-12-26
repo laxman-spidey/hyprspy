@@ -36,7 +36,7 @@ New settings should go in the appropriate `config/` module rather than `hyprland
 | Variable       | App                  |
 |----------------|----------------------|
 | `TERMINAL`     | kitty                |
-| `FILE_MANAGER` | dolphin              |
+| `FILE_MANAGER` | nautilus             |
 | `BROWSER`      | firefox              |
 | `EDITOR`       | gnome-text-editor    |
 | `CALCULATOR`   | gnome-calculator     |
@@ -70,7 +70,7 @@ Edit these in `config/variables.lua`.
 
 ### Launchers & Apps
 - **Super + Return** — Terminal (kitty)
-- **Super + E** — File manager (dolphin)
+- **Super + E** — File manager (nautilus)
 - **Super + T** — Editor
 - **Super + W** — Browser (firefox)
 - **Super + C / XF86Calculator** — Calculator

@@ -95,7 +95,7 @@ hg.preset("panels", {
     bevel_angle          = 315,
     bevel_color          = 0xffffff00,
 
-    dark  = { adaptive_dim = 0.0, brightness = 1.30, saturation = 1.35, tint_color = 0xffffff12 },
+    dark  = { adaptive_dim = 0.0, brightness = 0.8, saturation = 1.35, tint_color = 0xffffff12 },
     light = { adaptive_boost = 0.0 },
 })
 
@@ -125,7 +125,7 @@ hg.layer("noctalia-bar-default",     { preset = "bar", mask_mode = "contour" })
 hg.layer("noctalia-dock",            { preset = "panels", mask_mode = "contour" })
 hg.layer("noctalia-panel",           { preset = "panels", mask_mode = "contour", mask_feather = 0.0 })
 hg.layer("noctalia-launcher",           { preset = "panels", mask_mode = "contour", mask_feather = 0.0 })
-hg.layer("noctalia-attached-panel",  { preset = "panels", mask_mode = "contour", mask_feather = 0.0 })
+hg.layer("noctalia-attached-panel",  { preset = "panels", mask_mode = "auto", mask_feather = 0.0 })
 
 hg.layer("noctalia-notification",    { preset = "pane", mask_feather = 0.2 })
 hg.layer("noctalia-osd",             { preset = "widgets", })
